@@ -1,0 +1,133 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyPoster - 簡單海報生成器</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@900&family=LXGW+WenKai+TC&family=LXGW+Marker+Gothic&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>EasyPoster</h1>
+            <p>簡單、快速、方便</p>
+        </header>
+
+        <main>
+            <div class="preview-section">
+                <canvas id="posterCanvas" width="300" height="360"></canvas>
+                <div class="canvas-hint">長按或點擊並拖動文字</div>
+            </div>
+
+            <aside class="controls-section">
+                <div class="controls-header">
+                    <h2>海報設定</h2>
+                    <div class="config-actions">
+                        <button id="saveConfig" title="儲存配置" class="icon-btn">💾</button>
+                        <button id="loadConfig" title="載入配置" class="icon-btn">📁</button>
+                        <input type="file" id="configFile" accept=".json" style="display:none">
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="textInput">輸入文字 (支援換行)</label>
+                    <textarea id="textInput" rows="2" placeholder="在此輸入文字...">藝術字測試</textarea>
+                </div>
+
+                <div class="control-row">
+                    <div class="control-group">
+                        <label for="fontSize">字體大小</label>
+                        <input type="range" id="fontSize" min="20" max="300" value="100">
+                    </div>
+                    <div class="control-group">
+                        <label for="fontFamily">選擇字體</label>
+                        <select id="fontFamily">
+                            <option value="'Noto Sans TC', sans-serif">黑體 (Noto Sans)</option>
+                            <option value="'Noto Serif TC', serif">明體 (Noto Serif)</option>
+                            <option value="'LXGW WenKai TC', sans-serif">楷體 (LXGW WenKai)</option>
+                            <option value="'LXGW Marker Gothic', sans-serif">海報體 (LXGW Marker)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>海報尺寸</label>
+                    <div class="control-row">
+                        <select id="sizePreset" style="flex:1">
+                            <option value="300,360">預設 (300x360)</option>
+                            <option value="1080,1920">手機明信片 (1080x1920)</option>
+                            <option value="1000,1000">正方形 (1000x1000)</option>
+                            <option value="custom">自定義輸入</option>
+                        </select>
+                        <div id="customSize" class="control-row" style="display:none; flex:2">
+                            <input type="number" id="customW" placeholder="寬" value="300">
+                            <input type="number" id="customH" placeholder="高" value="360">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-header-inline">
+                        <label>文字顏色</label>
+                        <div class="toggle-group">
+                            <input type="checkbox" id="useGradient"> <span>漸層</span>
+                        </div>
+                    </div>
+                    <div class="control-row">
+                        <input type="color" id="textColor" value="#FF5722">
+                        <input type="color" id="textColor2" value="#FFEB3B" style="display:none;">
+                        <div id="gradientControls" style="display:none; flex:1">
+                            <div class="input-with-label">
+                                <span class="sub-label">方向(°)</span>
+                                <input type="number" id="gradDeg" value="135" min="0" max="360">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>陰影設定</label>
+                    <div class="control-row">
+                        <input type="color" id="shadowColor" value="#000000">
+                        <div style="flex:1">
+                            <span class="sub-label">不透明度(%)</span>
+                            <input type="range" id="shadowAlpha" min="0" max="100" value="50">
+                        </div>
+                        <div style="flex:1">
+                            <span class="sub-label">模糊</span>
+                            <input type="range" id="shadowBlur" min="0" max="50" value="20">
+                        </div>
+                    </div>
+                    <div class="control-row" style="margin-top: 5px;">
+                        <div style="flex:1">
+                            <span class="sub-label">偏移 X</span>
+                            <input type="range" id="shadowOffX" min="-50" max="50" value="10">
+                        </div>
+                        <div style="flex:1">
+                            <span class="sub-label">偏移 Y</span>
+                            <input type="range" id="shadowOffY" min="-50" max="50" value="10">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>背景風格 (點擊最後一格上傳)</label>
+                    <div class="background-presets" id="bgPresets">
+                        <!-- Presets + Upload button -->
+                    </div>
+                    <input type="file" id="bgUpload" accept="image/*" style="display:none">
+                </div>
+
+                <div class="actions">
+                    <button id="downloadBtn" class="primary-btn">下載PNG海報</button>
+                    <button id="resetBtn" class="secondary-btn">重設文字位置</button>
+                </div>
+            </aside>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
