@@ -9,57 +9,46 @@
 </head>
 
 <body>
+    <nav class="top-nav">
+        <div class="lang-switcher" id="langSwitcher">
+            <button type="button" class="lang-toggle" id="langToggle" aria-haspopup="true" aria-expanded="false">
+                <span class="globe-icon">🌐</span>
+                <span id="langCurrentLabel">繁</span>
+                <span class="lang-caret">▾</span>
+            </button>
+            <div class="lang-menu" id="langMenu" role="menu">
+                <button type="button" class="lang-option" data-lang="zh" role="menuitem">繁體中文</button>
+                <button type="button" class="lang-option" data-lang="en" role="menuitem">English</button>
+                <button type="button" class="lang-option" data-lang="ja" role="menuitem">日本語</button>
+            </div>
+        </div>
+    </nav>
+
     <div class="app-container">
+
         <header>
-            <h1>EasyPoster</h1>
-            <p>簡單、快速、方便</p>
+            <h1 data-i18n="header_title">EasyPoster</h1>
         </header>
 
-        <main>
-            <div class="preview-section">
-                <canvas id="posterCanvas" width="300" height="360"></canvas>
-                <div class="canvas-hint">長按或點擊並拖動文字</div>
+        <main class="app-main">
+            <div class="stage">
+                <div class="preview-section">
+                    <canvas id="posterCanvas" width="300" height="360"></canvas>
+                    <div class="canvas-hint" data-i18n="preview_hint">長按或點擊並拖動文字</div>
+                </div>
+                <button id="downloadBtn" class="download-fab" data-i18n-title="btn_download" title="下載PNG海報">
+                    <span class="download-glyph">↓</span>
+                </button>
             </div>
 
-            <aside class="controls-section">
-                <div class="controls-header">
-                    <h2>海報設定</h2>
-                    <div class="config-actions">
-                        <button id="saveConfig" title="儲存配置" class="icon-btn">💾</button>
-                        <button id="loadConfig" title="載入配置" class="icon-btn">📁</button>
-                        <input type="file" id="configFile" accept=".json" style="display:none">
-                    </div>
-                </div>
-
-                <div class="control-group">
-                    <label for="textInput">輸入文字 (支援換行)</label>
-                    <textarea id="textInput" rows="2" placeholder="在此輸入文字...">藝術字測試</textarea>
-                </div>
-
-                <div class="control-row">
-                    <div class="control-group">
-                        <label for="fontSize">字體大小</label>
-                        <input type="range" id="fontSize" min="20" max="300" value="100">
-                    </div>
-                    <div class="control-group">
-                        <label for="fontFamily">選擇字體</label>
-                        <select id="fontFamily">
-                            <option value="'Noto Sans TC', sans-serif">黑體 (Noto Sans)</option>
-                            <option value="'Noto Serif TC', serif">明體 (Noto Serif)</option>
-                            <option value="'LXGW WenKai TC', sans-serif">楷體 (LXGW WenKai)</option>
-                            <option value="'LXGW Marker Gothic', sans-serif">海報體 (LXGW Marker)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="control-group">
-                    <label>海報尺寸</label>
+            <div class="dock" id="dock">
+                <div class="dock-panel" data-panel="size">
                     <div class="control-row">
-                        <select id="sizePreset" style="flex:1">
-                            <option value="300,360">預設 (300x360)</option>
-                            <option value="1080,1920">手機明信片 (1080x1920)</option>
-                            <option value="1000,1000">正方形 (1000x1000)</option>
-                            <option value="custom">自定義輸入</option>
+                        <select id="sizePreset" style="flex:1" data-i18n-title="label_poster_size" title="海報尺寸">
+                            <option value="300,360" data-i18n="size_default">預設 (300x360)</option>
+                            <option value="1000,1480" data-i18n="size_mobile">明信片 (1000x1480)</option>
+                            <option value="1000,1000" data-i18n="size_square">正方形 (1000x1000)</option>
+                            <option value="custom" data-i18n="size_custom">自定義輸入</option>
                         </select>
                         <div id="customSize" class="control-row" style="display:none; flex:2">
                             <input type="number" id="customW" placeholder="寬" value="300">
@@ -68,64 +57,188 @@
                     </div>
                 </div>
 
-                <div class="control-group">
-                    <div class="control-header-inline">
-                        <label>文字顏色</label>
-                        <div class="toggle-group">
-                            <input type="checkbox" id="useGradient"> <span>漸層</span>
-                        </div>
-                    </div>
-                    <div class="control-row">
-                        <input type="color" id="textColor" value="#FF5722">
-                        <input type="color" id="textColor2" value="#FFEB3B" style="display:none;">
-                        <div id="gradientControls" style="display:none; flex:1">
-                            <div class="input-with-label">
-                                <span class="sub-label">方向(°)</span>
-                                <input type="number" id="gradDeg" value="135" min="0" max="360">
+                <div class="dock-panel" data-panel="text">
+                    <textarea id="textInput" rows="2" data-i18n-placeholder="placeholder_text"
+                        placeholder="在此輸入文字...">藝術字測試</textarea>
+                </div>
+
+                <div class="dock-panel" data-panel="fontsize">
+                    <input type="range" id="fontSize" min="20" max="300" value="100" data-i18n-title="label_font_size"
+                        title="字體大小">
+                </div>
+
+                <div class="dock-panel" data-panel="font">
+                    <select id="fontFamily" data-i18n-title="label_font_family" title="選擇字體">
+                        <option value="'Noto Sans TC', sans-serif">黑體 (Noto Sans)</option>
+                        <option value="'Noto Serif TC', serif">明體 (Noto Serif)</option>
+                        <option value="'LXGW WenKai TC', sans-serif">楷體 (LXGW WenKai)</option>
+                        <option value="'LXGW Marker Gothic', sans-serif">海報體 (LXGW Marker)</option>
+                    </select>
+                </div>
+
+                <div class="dock-panel" data-panel="color">
+                    <div class="color-grid">
+                        <div class="color-col">
+                            <div class="color-col-header">
+                                <span class="field-label" data-i18n="label_text_color">文字顏色</span>
+                                <label class="toggle-group">
+                                    <input type="checkbox" id="useGradient"> <span
+                                        data-i18n="label_gradient">漸層</span>
+                                </label>
                             </div>
+                            <div class="control-row">
+                                <input type="color" id="textColor" value="#C97C7C">
+                                <input type="color" id="textColor2" value="#C0E1D2" style="display:none;">
+                            </div>
+                            <div id="gradientControls" style="display:none;">
+                                <span class="mini-label" data-i18n="label_direction">方向(°)</span>
+                                <input type="range" id="gradDeg" value="135" min="0" max="360" style="width:100%;">
+                            </div>
+                        </div>
+                        <div class="color-col">
+                            <div class="color-col-header">
+                                <span class="field-label" data-i18n-title="label_outline_color" title="外框顏色">
+                                    <span class="field-icon">O</span>
+                                    <span data-i18n="label_outline_short">外框</span>
+                                </span>
+                            </div>
+                            <input type="color" id="outlineColor" value="#5B4A42">
                         </div>
                     </div>
                 </div>
 
-                <div class="control-group">
-                    <label>陰影設定</label>
-                    <div class="control-row">
-                        <input type="color" id="shadowColor" value="#000000">
-                        <div style="flex:1">
-                            <span class="sub-label">不透明度(%)</span>
+                <div class="dock-panel" data-panel="shadow">
+                    <div class="control-row compact-row">
+                        <input type="color" id="shadowColor" value="#000000" style="flex:0 0 auto;">
+                        <div class="mini-field">
+                            <span class="mini-label" data-i18n="label_opacity">不透明度(%)</span>
                             <input type="range" id="shadowAlpha" min="0" max="100" value="50">
                         </div>
-                        <div style="flex:1">
-                            <span class="sub-label">模糊</span>
+                        <div class="mini-field">
+                            <span class="mini-label" data-i18n="label_blur">模糊</span>
                             <input type="range" id="shadowBlur" min="0" max="50" value="20">
                         </div>
-                    </div>
-                    <div class="control-row" style="margin-top: 5px;">
-                        <div style="flex:1">
-                            <span class="sub-label">偏移 X</span>
+                        <div class="mini-field">
+                            <span class="mini-label" data-i18n="label_offset_x">偏移 X</span>
                             <input type="range" id="shadowOffX" min="-50" max="50" value="10">
                         </div>
-                        <div style="flex:1">
-                            <span class="sub-label">偏移 Y</span>
+                        <div class="mini-field">
+                            <span class="mini-label" data-i18n="label_offset_y">偏移 Y</span>
                             <input type="range" id="shadowOffY" min="-50" max="50" value="10">
                         </div>
                     </div>
                 </div>
 
-                <div class="control-group">
-                    <label>背景風格 (點擊最後一格上傳)</label>
+                <div class="dock-panel" data-panel="bg">
+                    <div id="bgColorControls" class="control-row compact-row" style="display:none;">
+                        <input type="color" id="bgColor1" value="#F6F4E8">
+                    </div>
+
+                    <div id="bgGradientControls" class="control-row compact-row" style="display:none;">
+                        <input type="color" id="bgGradColor1" value="#C0E1D2">
+                        <input type="color" id="bgGradColor2" value="#DC9B9B">
+                        <div class="mini-field">
+                            <span class="mini-label" data-i18n="label_direction">方向(°)</span>
+                            <input type="range" id="bgGradDeg" min="0" max="360" value="135">
+                        </div>
+                    </div>
+
+                    <div id="bgStripeControls" class="control-row compact-row" style="display:none;">
+                        <input type="color" id="bgStripeColor1" value="#F6F4E8">
+                        <input type="color" id="bgStripeColor2" value="#E5EEE4">
+                        <div class="mini-field">
+                            <span class="mini-label" data-i18n="label_angle">角度(°)</span>
+                            <input type="range" id="bgStripeAngle" min="0" max="180" value="45">
+                        </div>
+                        <div class="mini-field">
+                            <span class="mini-label" data-i18n="label_stripe_width">粗細</span>
+                            <input type="range" id="bgStripeWidth" min="4" max="100" value="20">
+                        </div>
+                    </div>
+
+                    <div id="bgCheckerControls" class="control-row compact-row" style="display:none;">
+                        <input type="color" id="bgCheckerColor1" value="#F6F4E8">
+                        <input type="color" id="bgCheckerColor2" value="#C0E1D2">
+                        <div class="mini-field">
+                            <span class="mini-label" data-i18n="label_checker_size">大小</span>
+                            <input type="range" id="bgCheckerSize" min="10" max="150" value="40">
+                        </div>
+                        <div class="mini-field">
+                            <span class="mini-label" data-i18n="label_angle">角度(°)</span>
+                            <input type="range" id="bgCheckerAngle" min="0" max="90" value="0">
+                        </div>
+                    </div>
+
                     <div class="background-presets" id="bgPresets">
                         <!-- Presets + Upload button -->
                     </div>
                     <input type="file" id="bgUpload" accept="image/*" style="display:none">
                 </div>
 
-                <div class="actions">
-                    <button id="downloadBtn" class="primary-btn">下載PNG海報</button>
-                    <button id="resetBtn" class="secondary-btn">重設文字位置</button>
+                <div class="dock-panel" data-panel="more">
+                    <div class="control-row">
+                        <button id="saveConfig" class="secondary-btn" style="flex:1" data-i18n="tip_save">儲存配置</button>
+                        <button id="loadConfig" class="secondary-btn" style="flex:1" data-i18n="tip_load">載入配置</button>
+                        <button id="resetBtn" class="secondary-btn" style="flex:1" data-i18n="btn_reset">重設文字位置</button>
+                    </div>
+                    <input type="file" id="configFile" accept=".json" style="display:none">
                 </div>
-            </aside>
+
+                <nav class="dock-bar">
+                    <button type="button" class="dock-icon-btn" data-panel-target="size">
+                        <span class="icon-glyph">Z</span>
+                        <span data-i18n="dock_size">尺寸</span>
+                    </button>
+                    <button type="button" class="dock-icon-btn" data-panel-target="text">
+                        <span class="icon-glyph">T</span>
+                        <span data-i18n="dock_text">文字</span>
+                    </button>
+                    <button type="button" class="dock-icon-btn" data-panel-target="fontsize">
+                        <span class="icon-glyph">T<span class="icon-glyph-sub">T</span></span>
+                        <span data-i18n="dock_fontsize">大小</span>
+                    </button>
+                    <button type="button" class="dock-icon-btn" data-panel-target="font">
+                        <span class="icon-glyph">F</span>
+                        <span data-i18n="dock_font">字體</span>
+                    </button>
+                    <button type="button" class="dock-icon-btn" data-panel-target="color">
+                        <span class="icon-glyph">C</span>
+                        <span data-i18n="dock_color">顏色</span>
+                    </button>
+                    <button type="button" class="dock-icon-btn" data-panel-target="shadow">
+                        <span class="icon-glyph">S</span>
+                        <span data-i18n="dock_shadow">陰影</span>
+                    </button>
+                    <button type="button" class="dock-icon-btn" data-panel-target="bg">
+                        <span class="icon-glyph">B</span>
+                        <span data-i18n="dock_bg">背景</span>
+                    </button>
+                    <button type="button" class="dock-icon-btn" data-panel-target="more">
+                        <span class="icon-glyph">⋯</span>
+                        <span data-i18n="dock_more">更多</span>
+                    </button>
+                </nav>
+            </div>
         </main>
+
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="https://p.ecpay.com.tw/4D5B9BD" target="_blank" class="footer-link ecpay">
+                        鼓勵 Nika
+                    </a>
+                    <a href="https://ko-fi.com/nikaworx" target="_blank" class="footer-link kofi">
+                        Support Nika
+                    </a>
+                    <a href="https://x.com/nikaworx" target="_blank" class="footer-link x-twitter">
+                        Contact Nika
+                    </a>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Nika. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
     </div>
     <script src="script.js"></script>
 </body>
